@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Foundation\Validation\ValidatesRequests;
+use Illuminate\Routing\Controller as BaseController;
+use Yajra\DataTables\Facades\DataTables;
+
+class Controller extends BaseController
+{
+    use AuthorizesRequests, ValidatesRequests;
+
+    /**
+     * render datatable tables button group
+     *
+     * @param  mixed $data
+     */
+    public function buttonGroup($data)
+    {
+        return view('backend.datatable-buttons', compact('data'));
+    }
+
+    /**
+     * datatableInitilize
+     *
+     * @param  mixed $model
+     * @return \Yajra\DataTables\EloquentDatatable
+     */
+    public function datatableInitilize($model)
+    {
+        return DataTables::eloquent($model)->addIndexColumn()->addColumn('action', fn () => '');
+    }
+
+    /**
+     * render view
+     *
+     * @param  mixed $page
+     * @param  mixed $data
+     */
+    public function render($page, $data = [])
+    {
+        return view($page, $data);
+    }
+}
